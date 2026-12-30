@@ -1,0 +1,4 @@
+{% extends 'core/base.html' %}{% block content %}
+<section class="panel"><h1>My inspections</h1><div class="tablewrap"><table>
+{% for i in items %}<tr><td>{{ i.scheduled_for }}</td><td>{{ i.business.name }} (Ward {{ i.business.ward.number }})</td><td>{{ i.business.address }}</td><td><a href="{% url 'inspection_detail' i.pk %}">{% if i.outcome == 'pending' %}Fill report{% else %}View report ({{ i.get_outcome_display }}){% endif %}</a></td></tr>{% empty %}<tr><td>No inspections assigned.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

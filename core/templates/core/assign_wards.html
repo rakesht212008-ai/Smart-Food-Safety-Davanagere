@@ -1,0 +1,5 @@
+{% extends 'core/base.html' %}{% block content %}
+<h1>Inspector ward assignment</h1>
+{% if not inspectors %}<p class="panel">No inspectors yet. Create one with: python manage.py add_user NAME --role inspector</p>{% endif %}
+{% for ward in wards %}<section class="panel" id="ward-{{ ward.number }}"><form method="post">{% csrf_token %}<input type="hidden" name="ward" value="{{ ward.pk }}"><b>Ward {{ ward.number }}</b> {% for u in inspectors %}<label><input type="checkbox" name="inspectors" value="{{ u.pk }}" {% if u in ward.inspectors.all %}checked{% endif %}> {{ u.username }}</label> {% endfor %}<button>Save</button></form></section>{% empty %}<p class="panel">No wards. Run: python manage.py seed_wards</p>{% endfor %}
+{% endblock %}

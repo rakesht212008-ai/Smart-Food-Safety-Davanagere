@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}{% block content %}
+<section class="panel formpanel"><h1>Inspection report</h1>
+<p><b>{{ item.business.name }}</b>, Ward {{ item.business.ward.number }}<br>{{ item.business.address }}<br>Owner: {{ item.business.owner }}</p>
+<p>Inspector: {{ item.inspector.username }}<br>Scheduled: {{ item.scheduled_for }}<br>Submitted: {{ item.submitted_at|default:"Not submitted" }}<br>Result: <b>{{ item.get_outcome_display }}</b></p>
+{% if item.outcome != 'pending' %}<table>{% for label, ok in item.checklist_results %}<tr><td>{{ label }}</td><td>{% if ok %}Yes{% else %}No{% endif %}</td></tr>{% endfor %}</table>
+<p>Remarks: {{ item.remarks|default:"-" }}</p><p>Action required: {{ item.action_required|default:"-" }}</p><p>Follow-up: {{ item.follow_up_date|default:"-" }}</p>
+{% if item.photo %}<p><img src="{{ item.photo.url }}" alt="Inspection photo" style="max-width:100%"></p>{% endif %}{% if item.report %}<p><a href="{{ item.report.url }}">Attached file</a></p>{% endif %}
+<button onclick="window.print()">Print / Save as PDF</button>{% endif %}</section>
+{% endblock %}

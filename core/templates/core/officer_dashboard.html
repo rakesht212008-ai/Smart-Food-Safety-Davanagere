@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}{% block content %}
+<h1>Food Officer Dashboard</h1>
+<section class="quick"><a href="/officer/schedule/">Schedule inspection</a><a href="/officer/wards/">Assign inspectors to wards ({{ unassigned }} unassigned)</a><a href="/notifications/">Notifications ({{ unread_count }})</a></section>
+<section class="panel"><h2>Hygiene photos to review ({{ cleaning|length }})</h2><div class="tablewrap"><table>
+{% for c in cleaning %}<tr><td>{{ c.business.name }} (Ward {{ c.business.ward.number }})</td><td>{{ c.month|date:"M Y" }}</td><td><a href="{{ c.photo.url }}">Photo</a></td><td>{{ c.notes }}</td><td><form method="post" action="{% url 'review' 'cleaning' c.pk %}">{% csrf_token %}<input name="remarks" placeholder="Remarks"> <button name="status" value="approved">Approve</button> <button name="status" value="rejected">Reject</button></form></td></tr>{% empty %}<tr><td>Nothing to review.</td></tr>{% endfor %}</table></div></section>
+<section class="panel"><h2>Licences to verify ({{ licences|length }})</h2><div class="tablewrap"><table>
+{% for l in licences %}<tr><td>{{ l }}</td><td>{{ l.number }}</td><td>{% if l.document %}<a href="{% url 'licence_download' l.pk %}">Document</a>{% else %}No document{% endif %}</td><td><form method="post" action="{% url 'review' 'licence' l.pk %}">{% csrf_token %}<button name="status" value="verified">Verify</button> <button name="status" value="expired">Mark expired</button></form></td></tr>{% empty %}<tr><td>Nothing to verify.</td></tr>{% endfor %}</table></div></section>
+<section class="panel"><h2>Expired or expiring within 90 days</h2><div class="tablewrap"><table>
+{% for l in expiring %}<tr><td>{{ l }}</td><td>{{ l.expiry_date }}</td></tr>{% empty %}<tr><td>None.</td></tr>{% endfor %}</table></div></section>
+<section class="panel"><h2>Pending inspections</h2><div class="tablewrap"><table>
+{% for i in pending %}<tr><td>{{ i.scheduled_for }}</td><td>{{ i.business.name }} (Ward {{ i.business.ward.number }})</td><td>{{ i.inspector.username }}</td></tr>{% empty %}<tr><td>None.</td></tr>{% endfor %}</table></div></section>
+<section class="panel"><h2>Inspection reports</h2><div class="tablewrap"><table>
+{% for i in completed %}<tr><td>{{ i.scheduled_for }}</td><td>{{ i.business.name }}</td><td>{{ i.get_outcome_display }}</td><td><a href="{% url 'inspection_detail' i.pk %}">View report</a></td></tr>{% empty %}<tr><td>No reports yet.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

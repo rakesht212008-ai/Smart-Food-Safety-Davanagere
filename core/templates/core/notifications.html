@@ -1,0 +1,4 @@
+{% extends 'core/base.html' %}{% block content %}
+<section class="panel"><h1>Notifications</h1><form method="post">{% csrf_token %}<button>Mark all as read</button></form>
+{% for n in items %}<p>{% if not n.read %}<b>New:</b> {% endif %}{% if n.link %}<a href="{{ n.link }}">{{ n.message }}</a>{% else %}{{ n.message }}{% endif %}<br><small>{{ n.created_at }}</small></p>{% empty %}<p>No notifications.</p>{% endfor %}</section>
+{% endblock %}
